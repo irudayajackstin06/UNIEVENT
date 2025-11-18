@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Event Hub - Dashboard</title>
+  <style>
+    /* ---------- Background Setup ---------- */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80") no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+    }
+
+    /* ---------- Navigation Bar ---------- */
+    .navbar {
+      background: rgba(0,0,0,0.7);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar .logo img {
+      width: 50px;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li {
+      margin: 0 15px;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #4CAF50;
+    }
+
+    /* ---------- Dashboard Content ---------- */
+    .content {
+      text-align: center;
+      margin-top: 80px;
+      color: white;
+      text-shadow: 0px 2px 5px rgba(0,0,0,0.6);
+    }
+
+    .content h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .content p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      background: linear-gradient(45deg, #ff6b6b, #f06595, #845ef7, #339af0);
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 5px; /* Added margin to space out buttons */
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="Event Hub Logo">
+    </div>
+    <ul>
+            <li><a href="Events.html">Events</a></li>
+      
+      <li><a href="singup.html">Signup</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <h1>Welcome to College Event Hub</h1>
+    <p>Your one-stop platform to explore and manage college events.</p>
+    <form id="signupForm" action="singup.html" method="POST">
+
+    <button class="btn">Register</button></form>
+    <div class="login-text">
+      Already have an account? <a href="singin.html">Sign In</a>
+    </div>
+  </div>
+
+  </div>
+</body>
+</html>

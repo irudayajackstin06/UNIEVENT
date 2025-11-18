@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>signup</title>
+  <style>
+    /* ---------- Background Setup ---------- */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url("C:\Users\adangeti\OneDrive - DXC Production\Desktop\infosy\images\concert-g519af2118_1280-min.jpg") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* ---------- Signup Box ---------- */
+    .signup-container {
+     background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 20px rgba(0,0,0,0.3);
+      text-align: center;
+
+    }
+
+    /* ---------- Logo ---------- */
+    .logo img {
+      width: 60px;
+      margin-bottom: 10px;
+    }
+
+    /* ---------- Heading ---------- */
+    .tagline {
+      font-size: 18px;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* ---------- Input Fields ---------- */
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 6px rgba(76, 175, 80, 0.5);
+    }
+
+    /* ---------- Button ---------- */
+    .btn {
+      width: 100%;
+      background: linear-gradient(45deg, #ff6b6b, #f06595, #845ef7, #339af0);
+      color: white;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    /* ---------- Login Link ---------- */
+    .login-text {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .login-text a {
+      color: #4CAF50;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .login-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <!-- Logo -->
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="Event Hub Logo">
+    </div>
+    <div class="tagline">Create your College Event Hub account</div>
+    
+    <!-- Signup Form -->
+    <form id="signupForm" action="dashboard.html" method="POST">
+      <input type="text" id="name" name="name" placeholder="Full Name" required>
+      <input type="email" id="email" name="email" placeholder="Email address" required>
+      <input type="text" id="college" name="college" placeholder="College / University" required>
+      <input type="text" id="role" name="role" placeholder="Role (Student, Organizer, etc.)" required>
+      <input type="password" id="password" name="password" placeholder="Password" minlength="6" required>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" minlength="6" required>
+      <button type="submit" class="btn">Create Account</button>
+    </form>
+
+    <!-- Already have account -->
+    <div class="login-text">
+      Already have an account? <a href="singin.html">Sign In</a>
+    </div>
+  </div>
+
+  <!-- ---------- JavaScript Validation ---------- -->
+  <script>
+    const signupForm = document.getElementById('signupForm');
+    signupForm.addEventListener('submit', function(event) {
+      const password = document.getElementById('password').value.trim();
+      const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+      if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        event.preventDefault(); // Stop form submission
+      } else if (password.length < 6) {
+        alert('Password must be at least 6 characters long.');
+        event.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

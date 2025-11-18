@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In</title>
+  <style>
+    /* ---------- Background Setup ---------- */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url("https://cdn.uniacco.co/blog/wp-content/uploads/2022/05/23132234/concert-g519af2118_1280-min.jpg") no-repeat center center fixed;
+      background-size: cover; /* Stretch background to cover the screen */
+      display: flex; /* Use flexbox for centering */
+      justify-content: center; /* Horizontal center */
+      align-items: center; /* Vertical center */
+      height: 100vh; /* Full screen height */
+    }
+
+    /* ---------- Login Box ---------- */
+    .login-container {
+      background: rgba(255, 255, 255, 0.9); /* White with slight transparency */
+      padding: 40px;
+      width: 350px;
+      border-radius: 12px; /* Rounded corners */
+      box-shadow: 0px 4px 20px rgba(0,0,0,0.3); /* Drop shadow */
+      text-align: center;
+    }
+
+    /* ---------- Logo ---------- */
+    .logo img {
+      width: 60px;
+      margin-bottom: 10px;
+    }
+
+    /* ---------- Tagline ---------- */
+    .tagline {
+      font-size: 18px;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* ---------- Input Fields ---------- */
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input[type="email"]:focus, input[type="password"]:focus {
+      border-color: #4CAF50; /* Green highlight */
+      box-shadow: 0 0 6px rgba(76, 175, 80, 0.5);
+    }
+
+    /* ---------- Button ---------- */
+    .btn {
+      width: 100%;
+      background: linear-gradient(45deg, #ff6b6b, #f06595, #845ef7, #339af0); /* Colorful gradient */
+      color: white;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    /* ---------- Sign up Link ---------- */
+    .signup-text {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .signup-text a {
+      color: #4CAF50;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .signup-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <!-- Colorful logo for events -->
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="Event Hub Logo">
+    </div>
+    <div class="tagline">Sign in to your College Event Hub</div>
+    
+    <!-- Login form -->
+    <form id="loginForm" action="dashboard.html" method="GET">
+      <input type="email" id="email" name="email" placeholder="Email address" required>
+      <input type="password" id="password" name="password" placeholder="Password" minlength="6" required>
+      <button type="submit" class="btn">Sign In</button>
+    </form>
+
+    <!-- Sign up option -->
+    <div class="signup-text">
+      Don’t have an account? <a href="singup.html">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- ---------- JavaScript Validation ---------- -->
+  <script>
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', function(event) {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      // Simple validation
+      if (!email.includes('@')) {
+        alert('Please enter a valid email address.');
+        event.preventDefault(); // Stop form from submitting
+      } else if (password.length < 6) {
+        alert('Password must be at least 6 characters.');
+        event.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

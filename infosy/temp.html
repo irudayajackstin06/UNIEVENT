@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Event Hub - Sign In</title>
+  <style>
+    /* Background setup */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* Transparent container */
+    .login-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      width: 350px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 20px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    /* Logo */
+    .logo img {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 18px;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* Input styles */
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input[type="email"]:focus, input[type="password"]:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 6px rgba(76, 175, 80, 0.5);
+    }
+
+    /* Button */
+    .btn {
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #388E3C;
+    }
+
+    /* Sign up text */
+    .signup-text {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .signup-text a {
+      color: #4CAF50;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .signup-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <!-- Replace the logo URL with your own -->
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="Event Hub Logo">
+    </div>
+    <div class="tagline">Sign in to your College Event Hub</div>
+    
+    <form id="loginForm" action="/signin" method="POST">
+      <input type="email" id="email" name="email" placeholder="Email address" required>
+      <input type="password" id="password" name="password" placeholder="Password" minlength="6" required>
+      <button type="submit" class="btn">Sign In</button>
+    </form>
+
+    <div class="signup-text">
+      Don’t have an account? <a href="/signup">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- JavaScript Validation -->
+  <script>
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', function(event) {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      // Simple validation
+      if (!email.includes('@')) {
+        alert('Please enter a valid email address.');
+        event.preventDefault();
+      } else if (password.length < 6) {
+        alert('Password must be at least 6 characters.');
+        event.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

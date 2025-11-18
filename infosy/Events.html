@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+    }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      background: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: #4C6EF5;
+    }
+
+    .navbar ul {
+      display: flex;
+      list-style: none;
+    }
+
+    .navbar ul li {
+      margin-left: 20px;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .navbar ul li a:hover {
+      color: #4C6EF5;
+    }
+
+    /* ---------- Container ---------- */
+    .container {
+      display: flex;
+      padding: 25px;
+      gap: 20px;
+    }
+
+    /* ---------- Filters ---------- */
+    .filters {
+      width: 250px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .filters h3 {
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: #444;
+    }
+
+    .filters label {
+      font-size: 14px;
+      margin-top: 10px;
+      display: block;
+    }
+
+    .filters select, .filters input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+
+    /* ---------- Events Section ---------- */
+    .events {
+      flex: 1;
+    }
+
+    .search-bar {
+      margin-bottom: 20px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .event-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+    }
+
+    .event-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .event-card img {
+      width: 200px;
+      height: 140px;
+      object-fit: cover;
+    }
+
+    .event-info {
+      padding: 15px;
+    }
+
+    .event-info h4 {
+      margin-bottom: 5px;
+    }
+
+    .event-info p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* ---------- Modal ---------- */
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      border-radius: 8px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    .modal-content h2 {
+      margin-bottom: 10px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 22px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .tags span {
+      background: #e9ecef;
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ---------- Navbar ---------- -->
+  <div class="navbar">
+    <div class="logo">CampusEventHub</div>
+    <ul>
+      <li><a href="Events.html">Events</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="singin.html">Logout</a></li>
+    </ul>
+  </div>s
+
+  <!-- ---------- Content ---------- -->
+  <div class="container">
+    <!-- Filters -->
+    <div class="filters">
+      <h3>Filters</h3>
+      <label>Event Type</label>
+      <select>
+        <option>All Types</option>
+        <option>Cultural</option>
+        <option>Sports</option>
+        <option>Technical</option>
+      </select>
+
+      <label>Date</label>
+      <input type="date">
+    </div>
+
+    <!-- Events -->
+    <div class="events">
+      <div class="search-bar">
+        <input type="text" placeholder="Search events...">
+      </div>
+
+      <!-- Example Event -->
+      <div class="event-card" onclick="openModal()">
+        <img src="./images/event.jpg" alt="Event">
+        <div class="event-info">
+          <h4>Cultural Fest - Harmony 2024</h4>
+          <p>Arts College • Feb 15, 2024</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- Modal ---------- -->
+  <div class="modal" id="eventModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <img src="./images/event.jpg" alt="Event">
+      <h2>Cultural Fest - Harmony 2024</h2>
+      <p><strong>College:</strong> Arts College</p>
+      <p><strong>Start Time:</strong> 11:30 PM</p>
+      <p><strong>Location:</strong> City Cultural Center</p>
+      <p><strong>Participants:</strong> 342 / 500</p>
+
+      <div class="tags">
+        <span>Music</span><span>Dance</span><span>Art</span><span>Culture</span>
+      </div>
+
+      <h3>Requirements</h3>
+      <p>Registration required for participation</p>
+
+      <h3>Prizes</h3>
+      <p>Exciting rewards for winners!</p>
+
+      <!-- Registration Form -->
+      <div id="registrationForm" style="display: none; margin-top: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9;">
+        <h3>Event Registration</h3>
+        <form id="eventRegistrationForm">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+            <div>
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <div>
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <div>
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <div>
+              <label for="studentId">Student ID *</label>
+              <input type="text" id="studentId" name="studentId" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <div>
+              <label for="year">Academic Year *</label>
+              <select id="year" name="year" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px;">
+                <option value="">Select Year</option>
+                <option value="1st">1st Year</option>
+                <option value="2nd">2nd Year</option>
+                <option value="3rd">3rd Year</option>
+                <option value="4th">4th Year</option>
+                <option value="5th">5th Year</option>
+                <option value="graduate">Graduate</option>
+              </select>
+            </div>
+            <div>
+              <label for="department">Department *</label>
+              <select id="department" name="department" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px;">
+                <option value="">Select Department</option>
+                <option value="cs">Computer Science</option>
+                <option value="ee">Electrical Engineering</option>
+                <option value="me">Mechanical Engineering</option>
+                <option value="ce">Civil Engineering</option>
+                <option value="bba">Business Administration</option>
+                <option value="arts">Arts & Humanities</option>
+                <option value="science">Science</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 15px;">
+            <h4>Emergency Contact</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+              <div>
+                <label for="emergencyContact">Emergency Contact Name *</label>
+                <input type="text" id="emergencyContact" name="emergencyContact" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px;">
+              </div>
+              <div>
+                <label for="emergencyPhone">Emergency Contact Phone *</label>
+                <input type="tel" id="emergencyPhone" name="emergencyPhone" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px;">
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 15px;">
+            <h4>Additional Information</h4>
+            <div style="margin-bottom: 10px;">
+              <label for="dietaryRestrictions">Dietary Restrictions</label>
+              <textarea id="dietaryRestrictions" name="dietaryRestrictions" placeholder="Please specify any dietary restrictions or allergies" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px; height: 60px; resize: vertical;"></textarea>
+            </div>
+            <div>
+              <label for="specialRequirements">Special Requirements</label>
+              <textarea id="specialRequirements" name="specialRequirements" placeholder="Please specify any special requirements or accommodations needed" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px; height: 60px; resize: vertical;"></textarea>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 15px;">
+            <h4>Terms and Conditions</h4>
+            <div style="margin-bottom: 10px;">
+              <label style="display: flex; align-items: flex-start; gap: 8px;">
+                <input type="checkbox" id="agreeToTerms" name="agreeToTerms" required style="margin-top: 2px;">
+                <span>I agree to the <a href="#" style="color: #4C6EF5;">Terms and Conditions</a> and <a href="#" style="color: #4C6EF5;">Privacy Policy</a> *</span>
+              </label>
+            </div>
+            <div>
+              <label style="display: flex; align-items: flex-start; gap: 8px;">
+                <input type="checkbox" id="agreeToPhotos" name="agreeToPhotos" style="margin-top: 2px;">
+                <span>I consent to being photographed and filmed during the event for promotional purposes</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button type="button" onclick="hideRegistrationForm()" style="flex: 1; padding: 10px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer;">Cancel</button>
+            <button type="submit" style="flex: 1; padding: 10px; background: #4C6EF5; color: white; border: none; border-radius: 4px; cursor: pointer;">Register for Event</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Registration Button -->
+      <div style="margin-top: 20px;">
+        <button id="registerBtn" onclick="showRegistrationForm()" style="width: 100%; padding: 12px; background: #4C6EF5; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 500;">
+          Register Now
+        </button>
+        <button id="registeredBtn" onclick="hideRegistrationForm()" style="display: none; width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 500;">
+          ✓ Registered Successfully
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById("eventModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("eventModal").style.display = "none";
+    }
+
+    function showRegistrationForm() {
+      document.getElementById("registrationForm").style.display = "block";
+      document.getElementById("registerBtn").style.display = "none";
+    }
+
+    function hideRegistrationForm() {
+      document.getElementById("registrationForm").style.display = "none";
+      document.getElementById("registerBtn").style.display = "block";
+    }
+
+    // Handle form submission
+    document.getElementById("eventRegistrationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      // Get form data
+      const formData = new FormData(this);
+      const registrationData = {};
+      for (let [key, value] of formData.entries()) {
+        registrationData[key] = value;
+      }
+      
+      // Basic validation
+      const requiredFields = ['fullName', 'email', 'phone', 'studentId', 'year', 'department', 'emergencyContact', 'emergencyPhone'];
+      let isValid = true;
+      
+      requiredFields.forEach(field => {
+        if (!registrationData[field]) {
+          alert(`${field} is required`);
+          isValid = false;
+          return;
+        }
+      });
+      
+      if (!registrationData.agreeToTerms) {
+        alert("You must agree to the terms and conditions");
+        isValid = false;
+        return;
+      }
+      
+      if (isValid) {
+        // Here you would typically send the data to your backend
+        console.log("Registration data:", registrationData);
+        
+        // Show success message
+        alert("Registration successful! You will receive a confirmation email shortly.");
+        
+        // Hide form and show success button
+        document.getElementById("registrationForm").style.display = "none";
+        document.getElementById("registerBtn").style.display = "none";
+        document.getElementById("registeredBtn").style.display = "block";
+        
+        // Reset form
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>
