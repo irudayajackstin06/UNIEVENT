@@ -7,11 +7,19 @@ import { authenticateToken, authorizeRole } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Get all pending approvals (admin/superadmin only)
+// Get all approvals (pending and resolved) (admin/superadmin only)
+// Note: This now returns ALL approvals, not just pending ones, so that approved/rejected registrations
+// remain visible in the admin registrations table
 router.get('/', authenticateToken, authorizeRole('admin', 'superadmin'), async (req, res) => {
   try {
     const level = req.query.level;
-    const approvals = await Approval.findPending(level);
+    // If level is specified, filter by it; otherwise return all approvals
+    let approvals;
+    if (level) {
+      approvals = await Approval.findPending(level);
+    } else {
+      approvals = await Approval.findAll();
+    }
     res.json({
       ok: true,
       data: approvals,

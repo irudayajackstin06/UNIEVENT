@@ -19,6 +19,7 @@ import {
   Zap, // New icon for Recommendations
   MessageSquare, // New icon for Messages
   ChevronRight, // For 'View All' buttons
+  MessageCircle, // AI Chat icon
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { addRegistration, getRegistrationsByStudent } from "@/lib/approvals";
@@ -27,6 +28,7 @@ import api, { EventItem, StatItem } from "@/lib/api";
 import EventModal from "@/components/EventModal";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { getAuthUser } from "@/lib/auth"; // Assuming this is defined
+import { AIChatDialog } from "@/components/AIChatDialog";
 
 // --- Helper Functions (Expanded) ---
 
@@ -124,6 +126,7 @@ const StudentDashboard = () => {
   // modal state for event details
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
 
     useEffect(() => {
       let mounted = true;
@@ -231,6 +234,18 @@ const StudentDashboard = () => {
 
     return (
       <Layout>
+        {/* AI Chat Button */}
+        <Button
+          onClick={() => setChatOpen(true)}
+          className="fixed bottom-6 right-6 rounded-full h-14 w-14 p-0 shadow-lg bg-gradient-primary hover:opacity-90 z-40"
+          title="Chat with AI Assistant"
+        >
+          <MessageCircle className="h-6 w-6" />
+        </Button>
+
+        {/* AI Chat Dialog */}
+        <AIChatDialog open={chatOpen} onOpenChange={setChatOpen} />
+
         <div className="space-y-8">
           
           {/* --- Polished Header & Search --- */}

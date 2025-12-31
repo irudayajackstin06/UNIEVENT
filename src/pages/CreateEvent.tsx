@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useState } from "react";
 import api from "@/lib/api";
 import { useNavigate } from "react-router-dom";
+import LocationPicker from "@/components/LocationPicker";
 
 const CreateEvent = () => {
   const [form, setForm] = useState({
@@ -15,11 +16,13 @@ const CreateEvent = () => {
     date: "",
     time: "",
     location: "",
+    collegeName: "",
     category: "",
     maxParticipants: "",
     description: "",
     eventImage: null as File | null,
   });
+  const [pickedAddress, setPickedAddress] = useState<string | undefined>(undefined);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   const navigate = useNavigate();
@@ -47,6 +50,7 @@ const CreateEvent = () => {
         date: form.date,
         time: form.time,
         location: form.location,
+        college_name: form.collegeName,
         category: form.category,
         // backend expects snake_case field name
         max_participants: Number(form.maxParticipants || 0),
@@ -91,7 +95,24 @@ const CreateEvent = () => {
             </div>
             <div className="space-y-2">
               <Label htmlFor="location">Location</Label>
-              <Input id="location" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} required />
+              <LocationPicker
+                value={pickedAddress}
+                onChange={(addr) => {
+                  setPickedAddress(addr);
+                  setForm({ ...form, location: addr });
+                }}
+              />
+              {form.location && (
+                <div className="mt-3 p-3 bg-blue-50 border border-blue-300 rounded-md">
+                  <p className="text-sm font-semibold text-gray-700">📍 Selected Location:</p>
+                  <p className="text-sm text-gray-600 mt-1 font-medium">{form.location}</p>
+                </div>
+              )}
+              <Input id="location" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} required className="mt-2" placeholder="Or edit location manually" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="collegeName">College Name</Label>
+              <Input id="collegeName" value={form.collegeName} onChange={(e) => setForm({ ...form, collegeName: e.target.value })} required />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
